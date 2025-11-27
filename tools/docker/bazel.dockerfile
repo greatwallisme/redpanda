@@ -5,7 +5,7 @@ ARG TARGETARCH
 
 COPY --chown=0:0 bazel/install-deps.sh /
 
-RUN apt-get update && apt install -y wget python3 python3-venv curl pigz patchelf devscripts debhelper rpm zip
+RUN apt-get update && apt install -y wget python3 python3-venv curl pigz patchelf devscripts debhelper rpm zip maven default-jdk
 RUN wget -O /usr/local/bin/bazel \
         https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-${TARGETARCH} && \
         chmod +x /usr/local/bin/bazel
@@ -28,3 +28,11 @@ RUN git config --global --add safe.directory '*'
 # task shell emulation doesn't implement hash but this is needed for venvs
 # Provide a wrapper, fedora does this out of the box but ubuntu doesn't
 RUN printf '#!/usr/bin/bash\nbuiltin hash "$@"\n' > /usr/bin/hash && chmod +x /usr/bin/hash
+
+# OMB for PGO/bolt training
+RUN git clone https://github.com/redpanda-data/openmessaging-benchmark && \
+        cd openmessaging-benchmark && git checkout 0c0d504e474e142d9ba38d4b16e3c50b8933118a && \
+        mvn install -Dlicense.skip -DskipTests && \
+        mkdir /opt/openmessaging-benchmark && \
+        tar xvf package-minimal/target/openmessaging-benchmark-0.0.1-SNAPSHOT-bin.tar.gz -C /opt/openmessaging-benchmark --strip-components=1 && \
+        cd .. && rm -rf openmessaging-benchmark && rm -rf $HOME/.m2
