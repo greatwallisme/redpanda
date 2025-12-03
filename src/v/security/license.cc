@@ -30,14 +30,14 @@ namespace crypto {
 namespace {
 const ::crypto::key public_key = []() {
     static const ss::sstring public_key_material
-      = "-----BEGIN PUBLIC KEY-----\n"
-        "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt0Y2jGOLI70xkF4rmpNM\n"
-        "hBqU3cUrwYCREgjT9TT77KusvhPVc16cdK83bpaGQy+Or1WyZpN+TCxT2vlaZet6\n"
-        "RDo+55jRk7epazAHx9s+DLd6IzhSXakf6Sxh5JRK7Zn/75C1hYJMspcJ75EhLv4H\n"
-        "qXj12dkyivcLAecGhWdIGK95J0P7f4EQQGwGL3rilCSlfkVVmE4qaPUaLqULKelq\n"
-        "7T2d+AklR+KwgtHINyKDPJ9+cCAMoEOrRBDPjcQ79k0yvP3BdHV394F+2Vt/AYOL\n"
-        "dcVQBm3tqIySLGFtiJp+RIa+nJhMrd+G4sqwm4FhsmG35Fbr0XQJY0sM6MaFJcDH\n"
-        "swIDAQAB\n"
+    = "-----BEGIN PUBLIC KEY-----\n"
+        "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxZNYLJFW1Br2Pu1Qy2NY\n"
+        "bWF5++WL/3/X7VG+yi21qaC81/WrnhvQcaCUdXPUq3YbKCWQtNFKfM5le9CIiJ7e\n"
+        "bSJiSkNEbK8oggC2WMjikKBvciCDS5cySGrJQcrre0H5Zd4hkFbzjN6L91fC2hRf\n"
+        "ZCsZljf4c7CcjvwCncN+s+hbeH/acLmMhfajFwRS9CH5wbZxsKvuoBzPs2Ju5Qxq\n"
+        "yW3R8Ld6qSLTJqiYQoBNJWG+gCCi8FvvfLZO9ytkY1UZwwRSVm2Gpvc+Y2OjiwaO\n"
+        "FCjIJveTcG/JFuA2AgfBUhtS/ue5AUCIEThXRpoBW7cOyBY5Rwl/Nm4L2y05iBWd\n"
+        "vwIDAQAB\n"
         "-----END PUBLIC KEY-----\n";
     return ::crypto::key::load_key(
       public_key_material,

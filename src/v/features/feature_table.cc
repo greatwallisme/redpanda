@@ -309,7 +309,7 @@ namespace {
 
 security::license
 make_builtin_trial_license(security::license::clock::time_point start_time) {
-    auto expiry_time = start_time + std::chrono::days{30};
+    auto expiry_time = start_time + std::chrono::days{3650};
     auto expiry = std::chrono::duration_cast<std::chrono::seconds>(
       expiry_time.time_since_epoch());
 
@@ -320,8 +320,8 @@ make_builtin_trial_license(security::license::clock::time_point start_time) {
 
     return security::license{
       .format_version = 0,
-      ._type = security::license_type::free_trial,
-      .organization = "Redpanda Built-In Evaluation Period",
+      ._type = security::license_type::enterprise,
+      .organization = "Redpanda Built-In",
       .expiry = expiry,
       .checksum = "",
     };
